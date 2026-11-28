@@ -7,8 +7,9 @@ book:
   date: "02/11/2026"
   chapters:
     - index.qmd
-    - intro.qmd
-    - summary.qmd
+    - introduction.qmd
+    - sommaire.qmd
+    - conclusion.qmd
     - references.qmd
 
 lang: fr-FR
@@ -24,4 +25,3 @@ format:
     documentclass: scrreprt
 
 editor: visual
-
