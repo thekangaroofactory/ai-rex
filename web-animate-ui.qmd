@@ -1,0 +1,48 @@
+---
+title: "web-animate-ui"
+---
+
+# Animer un élément au défilement de la page
+
+Cette recherche a été effectuée pour animer un élément d'une interface web au moment où l'utilisateur fait défiler la page jusqu'à cet élément.
+
+## Itérations
+
+L'implémentation du code obtenu en réponse ne fonctionne pas.
+
+Après analyse, il apparait que l'objet n'est pas retrouvé dans la page, donc il n'est logiquement pas animé. Avec de l'expérience, on peut imaginer qu'une des causes possibles est que l'élément cible n'est pas encore disponible dans la page quand le code s'exécute.
+
+Après vérification, c'est effectivement le cas.
+
+*Prompt:*\
+ça ne fonctionne pas, querySelectorAll('.my-target-class') renvoie un objet de longueur 0 sans doute car le JS est exécuté avant que les objects soient dans le DOM
+
+*Réponse:*\
+Oui, c'est exactement pour ça : côté serveur R, **`insertUI()` est asynchrone** — R envoie l'ordre d'insertion au navigateur via WebSocket, et si votre `querySelectorAll` s'exécute trop tôt (ou avant la fin de l'exécution de l'`observeEvent`), l'élément n'est pas encore dans le DOM.
+
+Voici les deux solutions fiables dans Shiny :
+
+...
+
+## Observations
+
+Cet échange est assez typique. Les réponses contiennent toujours des éléments de langage exagérés comme solutions "fiables", "la plus propre" ou encore "marche à tous les coups" (tout en indiquant que le code soit être utilisé avec précaution).
+
+Or il est évident que ce code n'est pas vérifié ni même confronté à la documentation existante.\
+Il est le fruit d'une synthèse de codes existants.
+
+L'échange précédent, qui a amené à ce code KO, montre que le fonctionnement de la fonction `insertUI()` n'a pas été vérifié :
+
+*Réponse:*
+
+Use **`session$sendCustomMessage()`** right after your `insertUI()` call in R, or use a **`MutationObserver`** in JavaScript, because `insertUI()` does **not** trigger Shiny's `shiny:value` event.
+
+Here are the two cleanest ways to wire this up specifically for `insertUI()`.
+
+...
+
+L'utilisation de "right after" suggère clairement d'envoyer un message côté client *juste après* avoir insérer l'élement. Or ceci ne fonctionne pas car il n'est pas possible de maîtriser le temps nécessaire à l'affichage de l'élément, ce qui est documenté dans la fonction insertUI !
+
+::: callout-tip
+Dans cet exemple, il aurait fallu rechercher le moyen d'animer l'élément tout en conservant la main sur son implémentation (où et quand déclencher ce code).
+:::
