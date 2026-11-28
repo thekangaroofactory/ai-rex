@@ -1,0 +1,34 @@
+---
+title: "kaggle-benchmark"
+---
+
+# Retrouver les benchmarks via l'API Kaggle
+
+La plateforme Kaggle permet la création de benchmarks entre modèles IA.\
+Dans cet exemple, le but est d'intérroger la plateforme via son API pour retrouver les résultats d'un benchmark (pour l'afficher ensuite dans un autre site web).
+
+L'échange étant très long et technique, il a été déporté en annexe : xxx
+
+Ce qui est frappant dans cet échange, c'est qu'il repose sur des hypothèses fausses dès le départ :
+
+- l'API de Kaggle ne dispose d'aucun point d'accès nommé "ListBenchmarkTasks" (qui d'ailleurs semble assez douteux s'agissant d'une API REST puisqu'on se positionne en terme de ressource plutôt qu'action).
+
+- les benchmarks publics ne nécessitent pas d'être authentifié
+
+Cela n'empêche pas de produire une réponse très affirmative, et surtout de multiplier les superlatifs exagérés au fur et à mesure que les itérations infructueuses s'enchaînent :
+
+- "Voici le script \[...\] **clé en main** \[...\]"
+
+- "Voici le code **corrigé et structuré** \[...\]"
+
+- "Voici le **code simplifié** \[...\]"
+
+- "Voici le script \[...\] **exact, fonctionnel et complet** \[...\]"
+
+- "Voici le code \[...\] **définitif, propre et corrigé** \[...\]"
+
+Il est évident que ces tournures de phrases ont un impact sur notre perception des performances de l'IA. Et il faut reconnaître que, pour les tâches les plus simples, la réponse fournit un code "clé en main" qui peut nous faire gagner beaucoup de temps ou mieux nous apprendre à en gagner en produisant ce code nous même la prochaine fois.
+
+En revanche, des qualificatifs tels qu'extact, complet ou définitif sont largement surfait s'agissant d'un code qui par définition pourrait être fait autrement, rarement complet, et en aucun cas définitif.
+
+Ils relèvent plus de l'artifice marketing que d'une réalité technique, en particulier si on les compare à la qualité réelle des réponses.
