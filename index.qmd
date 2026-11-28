@@ -2,7 +2,7 @@
 
 This is a Quarto book.
 
-----------------------------------------------------------
+------------------------------------------------------------------------
 
 Notes :
 
@@ -26,3 +26,5 @@ Chaque fois, contexte d'utilisation (use case), méthodologie et retour d'expér
 Apport des étudiants.
 
 Voir pour citations.
+
+Ajouter un à propos de moi pour comprendre mon regard (QA leader, manager, support tech...)
