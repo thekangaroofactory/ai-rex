@@ -1,0 +1,19 @@
+# Sommaire
+
+Backlog
+
+- résolution de problèmes techniques
+
+  - méta-programmation : le truc du hash de l'expression qui ne marchait pas.
+
+- génération d'une démo pour le package kitems
+
+- benchmark : faire une généralité plutôt que juste parler de la génération d'une démo
+
+- génération d'éléments d'une page web à partir d'une image
+
+  - considérations légales (avertissement mais il le fait quand même)
+
+- génération d'une vidéo d'introduction au package kitems (Synthasia)
+
+- génération de voix-off pour une courte vidéo (le truc allemand)
