@@ -1,0 +1,13 @@
+---
+title: "conclusion"
+---
+
+Conclusion générale
+
+Dans tous les cas, la qualité de la réponse dépend très largement de la qualité de la question (prompt) avec en particulier le besoin fondamental de décrire très précisément le résultat attendu, mais aussi le contexte et tous les éléments blablablabla.
+
+Ce point en particulier crée le risque de transférer une partie non négligeable du temps qui serait consommé pour réalisé la tâche vers l'écriture du prompt, lequel a lui-même un coût (en token consommés) dépendant de sa longueur. Il faut donc déterminer le bon équilibre pour ne pas risque d'obtenir in fine un résultat identique pour un coût non maîtrisé (\<\< à revoir).
+
+Toutes les réponses contiennent des éléments de langage du type "voici une réponse complète et fonctionnelle", ou "optimisée" - y compris quand le code ne fonctionne pas ou ne fait pas ce qui est attendu. Biais d'intention, influencer l'utilisateur sur son appréciation.
+
+Être spécifique évite aussi l'ajout de comportements non démandés ou au contraire l'oubli de fonctionnalité critiques. Ex. : demande méthodologie pour ajouter une fenêtre modal, le code UI contient un bouton pour ouvrir la fenêtre, mais le code serveur ne consomme jamais ce bouton (donc la fenêtre ne s'ouvre pas) alors qu'un graphique non demandé à été ajouté dans la fenêtre.
